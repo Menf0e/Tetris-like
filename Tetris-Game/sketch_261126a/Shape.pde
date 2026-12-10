@@ -51,11 +51,17 @@ class Shape{
       rect(position.x+160,position.y+10,40,40); // top middle piece
       rect(position.x+200,position.y+50,40,40); // right piece
     }
-    if (whatShape >= 5 && whatShape <= 6){ // Line shape
+    if (whatShape > 5 && whatShape <= 6){ // Line shape
       rect(position.x+80,position.y+50,40,40); // left piece
       rect(position.x+120,position.y+50,40,40); // left middle piece
       rect(position.x+160,position.y+50,40,40); // right middle piece
       rect(position.x+200,position.y+50,40,40); // right piece
+    }
+    if (whatShape > 6 && whatShape <= 7){ // Square shape
+      rect(position.x+120,position.y+50,40,40); // top left piece
+      rect(position.x+120,position.y+90,40,40); // bottom left piece
+      rect(position.x+160,position.y+50,40,40); // top right piece
+      rect(position.x+160,position.y+90,40,40); // bottom right piece
     }
     
   } 
@@ -74,8 +80,12 @@ class Shape{
   }
   
   void moveRight(){
+    if (whatShape <= 6){
       if (position.x+240 < width){
         position.x += go;
+      }
+    }else if (position.x+200 < width){
+      position.x += go;
     }
   }
   
@@ -84,11 +94,14 @@ class Shape{
       if (position.x+120 > 0){
         position.x -= go;
       }
-    } else {
+    }else if(whatShape > 6 || whatShape <= 7) {
+      if (position.x+120 > 0){
+        position.x -= go;
+      }
+    }else{
       if (position.x+80 > 0){
         position.x -= go;
       }
-  
+    }
   }
-}
 }
