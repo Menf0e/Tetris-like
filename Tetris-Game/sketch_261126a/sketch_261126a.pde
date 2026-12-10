@@ -1,20 +1,24 @@
 ArrayList<Shape> shapes = new ArrayList<Shape>();
 int timeUp = 240;
 int timer = 0;
+Token coin = new Token();
+Game_End gameState = new Game_End();
 
 void setup(){
   size(400,850);
   background(0);
-  
-  shapes.add(new Shape(6));
+  shapes.add(new Shape(7));
 }
 
 void draw(){
   background(0);
+  
   Shape s = shapes.get(0);
   
+  coin.display();
   s.display();
   s.fall();
+  coin.collect(s.position.x,s.position.y,s.whatShape);
   
   timer ++;
   
