@@ -7,4 +7,8 @@ class nextShape{
     theShape = whatDisplay;
   
   }
+  
+  void display(){
+    
+  }
 }

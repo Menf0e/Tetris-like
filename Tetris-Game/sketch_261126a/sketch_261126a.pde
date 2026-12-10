@@ -1,6 +1,7 @@
 ArrayList<Shape> shapes = new ArrayList<Shape>();
 int timeUp = 240;
 int timer = 0;
+nextShape screen;
 
 void setup(){
   size(400,850);
@@ -12,6 +13,8 @@ void setup(){
 void draw(){
   background(0);
   Shape s = shapes.get(0);
+  screen = new nextShape(s.shapeAfter);
+  screen.display();
   
   s.display();
   s.fall();
