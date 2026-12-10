@@ -3,7 +3,7 @@ class Shape{
   PVector velocity = new PVector(0,2);
   PVector acceleration = new PVector(0,2);
   float whatShape;
-  float shapeAfter = random(0,6);
+  float shapeAfter = random(7);
   
   float go = 40;
   

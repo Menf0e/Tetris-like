@@ -1,12 +1,11 @@
 ArrayList<Shape> shapes = new ArrayList<Shape>();
 int timeUp = 240;
 int timer = 0;
-<<<<<<< HEAD
 nextShape screen;
-=======
+
 Token coin = new Token();
 Game_End gameState = new Game_End();
->>>>>>> Collision
+
 
 void setup(){
   size(400,850);
@@ -19,6 +18,7 @@ void draw(){
   
   Shape s = shapes.get(0);
   screen = new nextShape(s.shapeAfter);
+  println("The following shape is shape number " + screen.theShape);
   screen.display();
   
   coin.display();
@@ -40,11 +40,5 @@ void keyPressed(){
     }
     if(keyCode == LEFT){
       shapes.get(0).moveLeft();
-    }
-    if(keyCode == UP){
-      shapes.get(0).rotatingRight = true;
-    }
-    if(keyCode == DOWN){
-      shapes.get(0).rotatingLeft = true;
     }
 }
