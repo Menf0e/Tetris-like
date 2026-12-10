@@ -1,6 +1,4 @@
-// This is my project!
+void setup(){
 
-
-
-// blah blah blah;
-// blah blah blah?
+  
+}
