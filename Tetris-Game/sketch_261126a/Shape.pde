@@ -1,7 +1,17 @@
 class Shape{
   PVector position = new PVector(0,0);
-  PVector velocity = new PVector(0,1);
+  PVector velocity = new PVector(0,2);
   PVector acceleration = new PVector(0,2);
+  
+  float go = 40;
+  
+  boolean landed = false;
+  
+  // I got this idea from Week 7's Lunar Lander code
+  boolean movingRight;
+  boolean movingLeft;
+  boolean rotatingRight;
+  boolean rotatingLeft;
   
   void display(){
     strokeWeight(3);
@@ -16,9 +26,25 @@ class Shape{
   } 
   
   void fall(){
+    if (landed == true){
+      velocity.y = 0;
+    }
+    
     position.y += velocity.y;
     
+    if(position.y >= 760){
+      landed = true;
+    }
+  }
+  
+  void move(){
+    if (landed == true){
+      go = 0;
+    }
     
+    if(movingRight == true){
+      position.x += go;
+    }
   }
   
 }
