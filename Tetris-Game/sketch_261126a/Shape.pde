@@ -2,6 +2,7 @@ class Shape{
   PVector position = new PVector(0,0);
   PVector velocity = new PVector(0,2);
   PVector acceleration = new PVector(0,2);
+  float whatShape;
   
   float go = 40;
   
@@ -10,16 +11,52 @@ class Shape{
   boolean rotatingRight;
   boolean rotatingLeft;
   
+  Shape(float type){
+    whatShape = type;
+  }
+  
   void display(){
     strokeWeight(3);
     stroke(80);
     fill(150);
     
-    // T-Piece
-    rect(position.x+160,position.y+50,40,40); // middle piece
-    rect(position.x+120,position.y+50,40,40); // left piece
-    rect(position.x+160,position.y+10,40,40); // top piece
-    rect(position.x+200,position.y+50,40,40); // right piece
+    if (whatShape >= 0 && whatShape <= 1){ // T shape
+      rect(position.x+120,position.y+50,40,40); // left piece
+      rect(position.x+160,position.y+50,40,40); // middle piece
+      rect(position.x+160,position.y+10,40,40); // top middle piece
+      rect(position.x+200,position.y+50,40,40); // right piece
+    }
+    if (whatShape > 1 && whatShape <= 2){ // L shape
+      rect(position.x+120,position.y+50,40,40); // left piece
+      rect(position.x+160,position.y+50,40,40); // middle piece
+      rect(position.x+200,position.y+50,40,40); // right piece
+      rect(position.x+200,position.y+10,40,40); // top right piece
+    }
+    if (whatShape > 2 && whatShape <= 3){ // Backwards L shape
+      rect(position.x+120,position.y+50,40,40); // left piece
+      rect(position.x+160,position.y+50,40,40); // middle piece
+      rect(position.x+200,position.y+50,40,40); // right piece
+      rect(position.x+200,position.y+90,40,40); // bottom right piece
+    }
+    if (whatShape > 3 && whatShape <= 4){ // S shape
+      rect(position.x+120,position.y+50,40,40); // left piece
+      rect(position.x+160,position.y+50,40,40); // middle piece
+      rect(position.x+160,position.y+10,40,40); // top middle piece
+      rect(position.x+200,position.y+10,40,40); // top right piece
+    }
+    if (whatShape > 4 && whatShape <= 5){ // Backwards S shape
+      rect(position.x+120,position.y+10,40,40); // top left piece
+      rect(position.x+160,position.y+50,40,40); // middle piece
+      rect(position.x+160,position.y+10,40,40); // top middle piece
+      rect(position.x+200,position.y+50,40,40); // right piece
+    }
+    if (whatShape >= 5 && whatShape <= 6){ // Line shape
+      rect(position.x+80,position.y+50,40,40); // left piece
+      rect(position.x+120,position.y+50,40,40); // left middle piece
+      rect(position.x+160,position.y+50,40,40); // right middle piece
+      rect(position.x+200,position.y+50,40,40); // right piece
+    }
+    
   } 
   
   void fall(){
@@ -29,24 +66,28 @@ class Shape{
     
     position.y += velocity.y;
     
-    if(position.y >= 760){
-      landed = true;
+    if(position.y >= 850){
+      shapes.remove(0);
+      shapes.add(new Shape(random(6)));
     }
   }
   
   void moveRight(){
-    if (landed == true){
-      go = 0;
+      if (position.x+240 < width){
+        position.x += go;
     }
-    position.x += go;
   }
   
   void moveLeft(){
-    if (landed == true){
-      go = 0;
-    }
-    position.x -= go;
+    if (whatShape <= 5){
+      if (position.x+120 > 0){
+        position.x -= go;
+      }
+    } else {
+      if (position.x+80 > 0){
+        position.x -= go;
+      }
+  
   }
-  
-  
+}
 }

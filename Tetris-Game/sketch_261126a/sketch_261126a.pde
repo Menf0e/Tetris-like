@@ -1,10 +1,12 @@
 ArrayList<Shape> shapes = new ArrayList<Shape>();
+int timeUp = 240;
+int timer = 0;
 
 void setup(){
   size(400,850);
   background(0);
   
-  shapes.add(new Shape());
+  shapes.add(new Shape(6));
 }
 
 void draw(){
@@ -13,6 +15,13 @@ void draw(){
   
   s.display();
   s.fall();
+  
+  timer ++;
+  
+  if(timer == timeUp){
+    s.velocity.add(s.acceleration);
+    timer = 0;
+  }
 }
 
 void keyPressed(){
