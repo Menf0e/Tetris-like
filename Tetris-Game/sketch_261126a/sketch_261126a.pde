@@ -13,35 +13,19 @@ void draw(){
   
   s.display();
   s.fall();
-  s.move();
 }
 
 void keyPressed(){
     if(keyCode == RIGHT){
-      shapes.get(0).movingRight = true;
+      shapes.get(0).moveRight();
     }
     if(keyCode == LEFT){
-      shapes.get(0).movingLeft = true;
+      shapes.get(0).moveLeft();
     }
     if(keyCode == UP){
       shapes.get(0).rotatingRight = true;
     }
     if(keyCode == DOWN){
       shapes.get(0).rotatingLeft = true;
-    }
-}
-
-  void keyReleased(){
-    if(keyCode == RIGHT){
-      shapes.get(0).movingRight = false;
-    }
-    if(keyCode == LEFT){
-      shapes.get(0).movingLeft = false;
-    }
-    if(keyCode == UP){
-      shapes.get(0).rotatingRight = false;
-    }
-    if(keyCode == DOWN){
-      shapes.get(0).rotatingLeft = false;
     }
 }
