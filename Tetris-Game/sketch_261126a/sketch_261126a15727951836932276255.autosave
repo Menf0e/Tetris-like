@@ -1,0 +1,13 @@
+ArrayList<Shape> shapes = new ArrayList<Shape>();
+shapes.add(new Shape());
+
+void setup(){
+  size(400,800);
+  background(0);
+  
+  
+  Shape t1 = tetris.get(0);
+}
+
+void draw(){
+}
