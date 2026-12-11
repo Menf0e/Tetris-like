@@ -1,6 +1,7 @@
 class Token{
   // these are all the variables used in the class
   PVector coinPosition = new PVector(random(15,385), random(300,800));
+<<<<<<< HEAD
   int tokens;
   int win;
   float w;
@@ -8,6 +9,15 @@ class Token{
   float s;
   float d;
   float e;
+=======
+  int tokens = 0;
+  int win = 30;
+  float w = 40;
+  float a = 40;
+  float s = 40;
+  float d = 40;
+  float e = 40;
+>>>>>>> Game-Over-Sequence
   
   // this displays the coins
   void display(){
