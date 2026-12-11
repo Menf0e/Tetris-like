@@ -7,8 +7,6 @@ class Shape{
   
   float go = 40;
   
-  boolean landed = false;
-  
   boolean rotatingRight;
   boolean rotatingLeft;
   
