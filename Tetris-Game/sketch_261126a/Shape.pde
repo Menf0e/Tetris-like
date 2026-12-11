@@ -7,8 +7,6 @@ class Shape{
   
   float go = 40;
   
-  boolean landed = false;
-  
   boolean rotatingRight;
   boolean rotatingLeft;
   
@@ -67,10 +65,6 @@ class Shape{
   } 
   
   void fall(){
-    if (landed == true){
-      velocity.y = 0;
-    }
-    
     position.y += velocity.y;
     
     if(position.y >= 850){

@@ -1,5 +1,5 @@
 ArrayList<Shape> shapes = new ArrayList<Shape>();
-int timeUp = 360;
+int timeUp = 480;
 int timer = 0;
 nextShape screen;
 
@@ -30,6 +30,13 @@ void draw(){
   if(timer == timeUp){
     s.velocity.add(s.acceleration);
     timer = 0;
+  }
+  
+  if(coin.tokens >= 30){
+    frameRate(0.5);
+    coin.tokens = gameState.gameDone(coin.tokens);
+    frameRate(60);
+    s.velocity.y = 2;
   }
 }
 

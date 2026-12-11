@@ -1,6 +1,6 @@
 class Token{
   PVector coinPosition = new PVector(random(15,385), random(300,800));
-  int tokens;
+  int tokens = 0;
   int win = 30;
   float w = 40;
   float a = 40;
