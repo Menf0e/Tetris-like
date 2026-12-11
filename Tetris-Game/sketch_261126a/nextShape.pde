@@ -14,7 +14,7 @@ class nextShape{
     noFill();
     strokeWeight(4);
     stroke(255);
-    rect(296,0,110,80);
+    rect(290,0,110,80);
     
     if(theShape >= 0 && theShape < 1){ // display for the t shape
       fill(255);
