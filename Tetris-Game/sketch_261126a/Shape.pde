@@ -8,14 +8,6 @@ class Shape{
   
   float go = 40;
   
-<<<<<<< HEAD
-  // tells the shape what type it currently is 
-  // so it can display itself correctly
-=======
-  boolean rotatingRight;
-  boolean rotatingLeft;
-  
->>>>>>> Velocity-Carryover
   Shape(float type){
     whatShape = type;
   }
