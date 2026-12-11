@@ -7,6 +7,8 @@ class nextShape{
     theShape = whatDisplay;
   }
   
+  // creates both the box that the shapes appear in, 
+  // as well as the shapes themselves
   void display(){
     // this is the box the shapes appear in
     noFill();
