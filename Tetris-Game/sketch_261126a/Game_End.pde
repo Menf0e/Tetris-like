@@ -1,8 +1,9 @@
 class Game_End{
-  // when 30 tokens are collected, pause/end game
-  // let the player restart by pressing space
-  // reset the gameState
   
+  // this function activates once the player has gathered
+  // 30 tokens, displaying game won text, and prompting
+  // them to press space to restart. Once they do,
+  // their coins are reset to 0 so it can begin
   int gameWon(){
       background(0);
       
@@ -22,6 +23,11 @@ class Game_End{
       return 30;
   }
   
+  // this function activates once the player has spent
+  // a minute trying to beat the game, which becomes so fast
+  // at that point, it is practically unbeatable. It prompts them
+  // to restart with a game over text, and resets the gameovertimer to
+  // 0 once they do so
     int gameLost(){
       background(0);
       

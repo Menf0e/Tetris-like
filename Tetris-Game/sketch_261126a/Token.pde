@@ -1,7 +1,7 @@
 class Token{
   // these are all the variables used in the class
   PVector coinPosition = new PVector(random(15,385), random(300,800));
-<<<<<<< HEAD
+
   int tokens;
   int win;
   float w;
@@ -9,15 +9,6 @@ class Token{
   float s;
   float d;
   float e;
-=======
-  int tokens = 0;
-  int win = 30;
-  float w = 40;
-  float a = 40;
-  float s = 40;
-  float d = 40;
-  float e = 40;
->>>>>>> Game-Over-Sequence
   
   // this displays the coins
   void display(){
@@ -74,7 +65,7 @@ class Token{
     
     // if the coin and the shape overlap, then you gain the coin,
     // and a "new" coin appears (it just reappears somewhere else)
-    if (w < 30 || a < 30 || s < 30 || d < 30){
+    if (w < 40 || a < 40 || s < 40 || d < 40){
       tokens++;
       coinPosition = new PVector(random(15,385), random(300,800));
         println("You got 1 more token! Your total is " + tokens + 

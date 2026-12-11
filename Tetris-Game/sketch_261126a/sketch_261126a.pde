@@ -53,10 +53,13 @@ void draw(){
   }
   
   if(coin.tokens >= 30){
+    timerForGameOver = 0;
     frameRate(0.5);
     coin.tokens = gameState.gameWon();
     frameRate(60);
     s.velocity.y = 2;
+    s.position.x = 0;
+    s.position.y = 0;
   }
   
   timerForGameOver ++;

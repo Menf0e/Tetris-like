@@ -8,14 +8,8 @@ class Shape{
   
   float go = 40;
   
-<<<<<<< HEAD
   // tells the shape what type it currently is 
   // so it can display itself correctly
-=======
-  boolean rotatingRight;
-  boolean rotatingLeft;
-  
->>>>>>> Game-Over-Sequence
   Shape(float type){
     whatShape = type;
   }
@@ -104,21 +98,17 @@ class Shape{
   
   void moveLeft(){
     // this if statement detects if the current shape is anything
-    // other than the square or the line. If it is the square 
-    // or the line, it tidies up the parameters so both can become flush
-    // with the wall
-    if (whatShape <= 5){
+    // other than the line. If it is, it tidies up the 
+    // parameters so it can become flush with the wall
+    
+    if (whatShape <= 5 || whatShape > 6){
       if (position.x+120 > 0){ // everything else
         position.x -= go;
       }
-    }else if(whatShape > 6 || whatShape <= 7) { // square portion
-      if (position.x+120 > 0){
-        position.x -= go;
-      }
-    }else{
-      if (position.x+80 > 0){ // line portion
-        position.x -= go;
-      }
-    }
+    }else if(whatShape > 5 || whatShape <= 6) { // line portion
+        if (position.x+80 > 0){
+          position.x -= go;
+        }
+    } 
   }
 }
