@@ -1,5 +1,5 @@
 ArrayList<Shape> shapes = new ArrayList<Shape>();
-int timeUp = 240;
+int timeUp = 360;
 int timer = 0;
 nextShape screen;
 
@@ -15,7 +15,6 @@ void setup(){
 
 void draw(){
   background(0);
-  
   Shape s = shapes.get(0);
   screen = new nextShape(s.shapeAfter);
   println("The following shape is shape number " + screen.theShape);

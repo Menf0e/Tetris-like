@@ -1,7 +1,7 @@
 class Shape{
   PVector position = new PVector(0,0);
   PVector velocity = new PVector(0,2);
-  PVector acceleration = new PVector(0,2);
+  PVector acceleration = new PVector(0,1);
   float whatShape;
   float shapeAfter = random(7);
   
@@ -74,8 +74,10 @@ class Shape{
     position.y += velocity.y;
     
     if(position.y >= 850){
+      float x = velocity.y;
       shapes.remove(0);
       shapes.add(new Shape(shapeAfter));
+      shapes.get(0).velocity.y = x;
     }
   }
   
