@@ -3,7 +3,7 @@ class Game_End{
   // let the player restart by pressing space
   // reset the gameState
   
-  int gameDone(int tokenReset){
+  int gameWon(){
       background(0);
       
       // large green text for game won
@@ -17,8 +17,28 @@ class Game_End{
       text("Press Space to Restart...", 20, 600);
       
       if (keyCode == ' '){
-        return tokenReset = 0;
+        return 0;
       }
       return 30;
   }
+  
+    int gameLost(){
+      background(0);
+      
+        // large red text for game lost
+        fill(255,0,0);
+        textSize(150);
+        text("GAME", 20, 150); 
+        text("OVER", 30, 300);
+      
+        fill(255);
+        textSize(37);
+        text("Press Space to Restart...", 20, 600);
+      
+        if (keyCode == ' '){
+          return 0;
+        }
+        return 3600;
+    }
+  
 }

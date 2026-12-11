@@ -1,6 +1,8 @@
 ArrayList<Shape> shapes = new ArrayList<Shape>();
-int timeUp = 480;
+int timeUp = 360;
 int timer = 0;
+int gameOverTime = 3600;
+int timerForGameOver = 0;
 nextShape screen;
 
 Token coin = new Token();
@@ -34,9 +36,21 @@ void draw(){
   
   if(coin.tokens >= 30){
     frameRate(0.5);
-    coin.tokens = gameState.gameDone(coin.tokens);
+    coin.tokens = gameState.gameWon();
     frameRate(60);
     s.velocity.y = 2;
+  }
+  
+  timerForGameOver ++;
+  
+  if(timerForGameOver >= gameOverTime){
+    frameRate(0.5);
+    timerForGameOver = gameState.gameLost();
+    frameRate(60);
+    s.velocity.y = 2;
+    coin.tokens = 0;
+    s.position.x = 0;
+    s.position.y = 0;
   }
 }
 
