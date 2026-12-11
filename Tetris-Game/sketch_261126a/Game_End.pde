@@ -9,15 +9,10 @@ class Game_End{
       
       // large green text for game won
       fill(0,255,0);
-      textSize(150);
-      text("GAME", 20, 150); 
-      text("WON!", 30, 300);
+      textSize(72);
+      text("GAME WON!", 20, 150); 
       
-      fill(255);
-      textSize(37);
-      text("Press Space to Restart...", 20, 600);
-      
-      if (keyCode == ' '){
+      if (keyCode == ' ' || mousePressed == true){
         return 0;
       }
       return 30;
@@ -33,15 +28,10 @@ class Game_End{
       
         // large red text for game lost
         fill(255,0,0);
-        textSize(150);
-        text("GAME", 20, 150); 
-        text("OVER", 30, 300);
+        textSize(72);
+        text("GAME OVER", 20, 150); 
       
-        fill(255);
-        textSize(37);
-        text("Press Space to Restart...", 20, 600);
-      
-        if (keyCode == ' '){
+        if (keyCode == ' ' || mousePressed == true){
           return 0;
         }
         return 3600;
